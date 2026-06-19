@@ -10,11 +10,12 @@ import IdentityMap from '../components/IdentityMap';
 import SavedHabits from '../components/SavedHabits';
 import ThemeToggle from '../components/ThemeToggle';
 import FloatingParticles from '../components/FloatingParticles';
-import RippleXLogo, { RippleXBadge, RippleXWatermark } from '../components/RippleXLogo';
+import BrandingSection from '../components/BrandingSection';
+import { RippleXNavLogo } from '../components/RippleXLogo';
 import Footer from '../components/Footer';
 import { calculateCompoundingHours, getGrowthStage } from '../utils/calculations';
 import { exportComponentAsImage } from '../utils/exportImage';
-import { FiDownload } from 'react-icons/fi';
+import { FiDownload, FiRefreshCw, FiZap } from 'react-icons/fi';
 import CompoundLineChart from '../components/CompoundLineChart';
 import RadialProgress from '../components/RadialProgress';
 import LifeImpactAnalysis from '../components/LifeImpactAnalysis';
@@ -48,12 +49,7 @@ export default function Home({ theme, setTheme, savedHabits, setSavedHabits }) {
   }, [currentHabit, dailyMinutes, category]);
 
   const handleSaveConfig = () => {
-    const record = {
-      id: Date.now().toString(),
-      name: currentHabit,
-      minutes: dailyMinutes,
-      category: category
-    };
+    const record = { id: Date.now().toString(), name: currentHabit, minutes: dailyMinutes, category };
     setSavedHabits([record, ...savedHabits]);
   };
 
@@ -68,18 +64,19 @@ export default function Home({ theme, setTheme, savedHabits, setSavedHabits }) {
   };
 
   return (
-    <div className="min-h-screen bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-100 relative overflow-hidden">
+    <div className="min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100">
       <FloatingParticles />
 
-      {/* Navigation */}
-      <nav className="sticky top-0 z-30 border-b border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-950/80 backdrop-blur-md">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between">
-          <RippleXLogo size="sm" showTagline />
+      {/* Navbar */}
+      <nav className="sticky top-0 z-30 border-b border-slate-200/60 dark:border-slate-800/60 
+                      bg-white/80 dark:bg-slate-950/80 backdrop-blur-md">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-14 flex items-center justify-between">
+          <RippleXNavLogo />
           <div className="flex items-center gap-2">
             {currentHabit && (
               <button
                 onClick={() => exportComponentAsImage('forecast-content', `ripplex-${currentHabit.replace(/\s+/g, '-').toLowerCase()}`)}
-                className="btn-ghost text-xs"
+                className="d-btn-ghost"
                 title="Export as image"
               >
                 <FiDownload size={14} />
@@ -90,7 +87,7 @@ export default function Home({ theme, setTheme, savedHabits, setSavedHabits }) {
         </div>
       </nav>
 
-      <main className="max-w-6xl mx-auto px-4 sm:px-6 pb-16">
+      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-8">
         <HeroSection
           currentHabit={currentHabit}
           setCurrentHabit={setCurrentHabit}
@@ -102,80 +99,101 @@ export default function Home({ theme, setTheme, savedHabits, setSavedHabits }) {
           onGenerate={handleGenerateAI}
         />
 
-        {/* Empty State - when no habit entered */}
-        {!currentHabit && (
-          <motion.div
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.3, duration: 0.5 }}
-            className="max-w-lg mx-auto mt-12 text-center"
-          >
-            <RippleXLogo size="lg" className="mb-6" />
-            <h2 className="text-xl font-semibold text-slate-900 dark:text-slate-100 mb-2">
-              Start Your Growth Journey
-            </h2>
-            <p className="text-sm text-slate-500 dark:text-slate-400 leading-relaxed">
-              Enter a habit and discover how small daily actions can transform your future.
-            </p>
-          </motion.div>
-        )}
+        {!currentHabit && <BrandingSection />}
 
-        {/* Results Section */}
+        {/* ─── DASHBOARD ───────────────────────────────────────── */}
         {currentHabit && (
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 mt-6">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 mt-8">
             {/* Sidebar */}
-            <div className="lg:col-span-4 space-y-6">
+            <aside className="lg:col-span-4 space-y-5">
               <InsightCards />
-              <div className="card p-5">
+              <div className="d-card-secondary">
                 <SavedHabits
                   habits={savedHabits}
                   onSelect={handleSelectPastConfig}
                   onDelete={handleDeletePastConfig}
                 />
               </div>
-            </div>
+            </aside>
 
-            {/* Main Content */}
-            <div className="lg:col-span-8 space-y-8">
-              <div id="forecast-content" className="space-y-8">
-                {/* RippleX Badge */}
-                <div className="flex items-center gap-3">
-                  <RippleXBadge />
-                  <span className="text-xs text-slate-400">AI Forecast</span>
-                </div>
+            {/* Main */}
+            <div className="lg:col-span-8">
+              <div id="forecast-content" className="space-y-10">
 
-                {/* Summary row */}
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                  <GrowthVisualization stageInfo={stageInfo} stats={computedStats} />
-                  <div className="card p-6">
-                    <div className="label mb-1">Habit Summary</div>
-                    <h3 className="text-xl font-semibold text-slate-900 dark:text-slate-100 capitalize">{currentHabit}</h3>
-                    <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">
-                      {dailyMinutes} minutes every day
-                    </p>
-                    <div className="mt-4 pt-4 border-t border-slate-200 dark:border-slate-700">
-                      <div className="text-xs text-slate-500 dark:text-slate-400">
-                        At 5 years, this compounds to{' '}
-                        <span className="text-brand-purple font-semibold">{computedStats.fiveYear} hours</span> of focused practice.
+                {/* 1. Forecast Hero */}
+                <div className="d-section">
+                  <div className="d-section-header">
+                    <div className="d-label">AI Forecast</div>
+                    <div className="d-title">Your Growth Prediction</div>
+                    <div className="d-sub">A clear view of where your habit will take you</div>
+                  </div>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                    <GrowthVisualization stageInfo={stageInfo} stats={computedStats} />
+                    <div className="d-card-primary">
+                      <div className="d-label mb-1">Habit Summary</div>
+                      <h3 className="text-2xl font-bold text-slate-900 dark:text-slate-100 capitalize">{currentHabit}</h3>
+                      <p className="text-sm text-slate-500 dark:text-slate-400 mt-1.5">{dailyMinutes} min/day</p>
+                      <div className="mt-5 pt-5 border-t border-slate-200/60 dark:border-slate-700/60">
+                        <div className="d-stat-value text-brand-purple">{computedStats.fiveYear}h</div>
+                        <div className="d-stat-label">total hours over 5 years</div>
+                        <p className="text-xs text-slate-400 mt-2 leading-relaxed">
+                          At this pace, you'll build deep expertise. Consistency is your superpower.
+                        </p>
                       </div>
                     </div>
                   </div>
                 </div>
 
-                <StatisticsSection stats={computedStats} dailyMinutes={dailyMinutes} />
-
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                  <CompoundLineChart stats={computedStats} />
-                  <RadialProgress stats={computedStats} />
+                {/* 2. Charts */}
+                <div className="d-section">
+                  <div className="d-section-header">
+                    <div className="d-label">Visualization</div>
+                    <div className="d-title">Your Growth Path</div>
+                    <div className="d-sub">Small daily actions compound into massive results</div>
+                  </div>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                    <CompoundLineChart stats={computedStats} />
+                    <RadialProgress stats={computedStats} />
+                  </div>
+                  <p className="text-xs text-slate-400 text-center mt-3 italic">
+                    Your growth accelerates over time — consistency creates the curve.
+                  </p>
                 </div>
 
-                {/* Timeline */}
-                <div>
-                  <div className="section-title">Growth Timeline</div>
+                {/* 3. Stats */}
+                <div className="d-section">
+                  <div className="d-section-header">
+                    <div className="d-label">Metrics</div>
+                    <div className="d-title">Time Investment</div>
+                    <div className="d-sub">Every minute adds up across every timeframe</div>
+                  </div>
+                  <StatisticsSection stats={computedStats} dailyMinutes={dailyMinutes} />
+                </div>
+
+                {/* 4. DNA + Identity */}
+                <div className="d-section">
+                  <div className="d-section-header">
+                    <div className="d-label">Profile</div>
+                    <div className="d-title">Traits & Transformation</div>
+                    <div className="d-sub">See how this habit shapes who you become</div>
+                  </div>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                    <HabitDNA category={category} habitName={currentHabit} aiReport={aiReport} />
+                    <IdentityMap category={category} habitName={currentHabit} aiReport={aiReport} />
+                  </div>
+                </div>
+
+                {/* 5. Timeline */}
+                <div className="d-section">
+                  <div className="d-section-header">
+                    <div className="d-label">Milestones</div>
+                    <div className="d-title">Your Journey</div>
+                    <div className="d-sub">Key stages from beginner to mastery</div>
+                  </div>
                   <Timeline category={category} habitName={currentHabit} />
                 </div>
 
-                {/* Life Impact */}
+                {/* 6. AI Reports */}
                 <LifeImpactAnalysis
                   category={category}
                   habitName={currentHabit}
@@ -187,13 +205,6 @@ export default function Home({ theme, setTheme, savedHabits, setSavedHabits }) {
                   onGenerate={handleGenerateAI}
                 />
 
-                {/* DNA + Identity */}
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                  <HabitDNA category={category} habitName={currentHabit} aiReport={aiReport} />
-                  <IdentityMap category={category} habitName={currentHabit} aiReport={aiReport} />
-                </div>
-
-                {/* Future You */}
                 <FutureYouCard
                   category={category}
                   habitName={currentHabit}
@@ -202,6 +213,34 @@ export default function Home({ theme, setTheme, savedHabits, setSavedHabits }) {
                   aiLoading={aiLoading}
                   onGenerate={handleGenerateAI}
                 />
+
+                {/* 7. Reflective CTA */}
+                <div className="text-center py-10 border-t border-slate-200/60 dark:border-slate-700/60">
+                  <motion.p
+                    initial={{ opacity: 0, y: 8 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    className="text-sm md:text-base text-slate-500 dark:text-slate-400 max-w-lg mx-auto leading-relaxed mb-6"
+                  >
+                    "Would you stay consistent for 5 years if you could become this version of yourself?"
+                  </motion.p>
+                  <motion.button
+                    initial={{ opacity: 0, y: 8 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    onClick={handleGenerateAI}
+                    disabled={aiLoading}
+                    whileHover={{ scale: 1.02, y: -2 }}
+                    whileTap={{ scale: 0.98 }}
+                    className="d-btn-primary px-8 py-3"
+                  >
+                    {aiLoading ? (
+                      <><FiRefreshCw className="animate-spin" size={16} /> Generating...</>
+                    ) : (
+                      <><FiZap size={16} /> Start Another Forecast</>
+                    )}
+                  </motion.button>
+                </div>
 
               </div>
             </div>

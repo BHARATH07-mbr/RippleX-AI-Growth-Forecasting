@@ -22,44 +22,32 @@ function buildDNAFromAI(dimensions) {
 function buildDNAFallback(category, habitName) {
   if (FALLBACK_DNA[category]) return FALLBACK_DNA[category];
   return [
-    { skill: 'Consistency',  pct: 85 },
-    { skill: 'Focus',        pct: 80 },
-    { skill: 'Discipline',   pct: 88 },
-    { skill: 'Growth',       pct: 82 },
-    { skill: 'Confidence',   pct: 76 },
-    { skill: 'Mastery',      pct: 78 },
+    { skill: 'Consistency',  pct: 85 }, { skill: 'Focus',  pct: 80 },
+    { skill: 'Discipline',   pct: 88 }, { skill: 'Growth', pct: 82 },
+    { skill: 'Confidence',   pct: 76 }, { skill: 'Mastery', pct: 78 },
   ];
 }
 
 export default function HabitDNA({ category, habitName, aiReport }) {
-  const bars = aiReport?.dimensions
-    ? buildDNAFromAI(aiReport.dimensions)
-    : buildDNAFallback(category, habitName);
+  const bars = aiReport?.dimensions ? buildDNAFromAI(aiReport.dimensions) : buildDNAFallback(category, habitName);
 
   return (
-    <div className="card p-6">
-      <div className="section-title">Habit DNA</div>
-      <div className="space-y-4">
+    <div className="d-card-secondary">
+      <div className="d-label mb-3">Habit DNA</div>
+      <div className="space-y-3">
         {bars.map((bar, i) => (
-          <motion.div
-            key={i}
-            initial={{ opacity: 0, x: -8 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: i * 0.06 }}
-          >
+          <motion.div key={i}
+            initial={{ opacity: 0, x: -8 }} whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }} transition={{ delay: i * 0.06 }}>
             <div className="flex justify-between items-center mb-1">
-              <span className="text-sm text-slate-700 dark:text-slate-300">{bar.skill}</span>
-              <span className="text-xs text-slate-400">{bar.pct}%</span>
+              <span className="text-sm font-medium text-slate-700 dark:text-slate-300">{bar.skill}</span>
+              <span className="text-xs font-semibold text-slate-400">{bar.pct}%</span>
             </div>
             <div className="h-2 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
-              <motion.div
-                className="h-full rounded-full"
+              <motion.div className="h-full rounded-full"
                 style={{ background: COLORS[i % COLORS.length], width: 0 }}
-                whileInView={{ width: `${bar.pct}%` }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.8, delay: i * 0.08 }}
-              />
+                whileInView={{ width: `${bar.pct}%` }} viewport={{ once: true }}
+                transition={{ duration: 0.8, delay: i * 0.08 }} />
             </div>
           </motion.div>
         ))}

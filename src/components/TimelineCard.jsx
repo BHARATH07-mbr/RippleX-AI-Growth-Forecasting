@@ -8,9 +8,8 @@ export default function TimelineCard({ stage, text, icon, index }) {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-30px" }}
       transition={{ duration: 0.3, delay: index * 0.1 }}
-      className="relative pl-4"
     >
-      <div className="card p-4 hover:shadow-sm transition-shadow">
+      <div className="d-card-secondary">
         <div className="flex items-start gap-3">
           <span className="text-lg mt-0.5">{icon}</span>
           <div className="flex-1 min-w-0">

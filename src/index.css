@@ -4,6 +4,125 @@
 
 @layer base {
   body {
-    @apply bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-100 font-sans antialiased;
+    @apply bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 font-sans antialiased;
   }
+
+  /* ─── Dashboard Card System ─────────────────────────────────── */
+  .d-card {
+    @apply rounded-2xl border border-slate-200/60 dark:border-slate-800/60
+           bg-white dark:bg-slate-900
+           shadow-sm shadow-slate-900/5 dark:shadow-black/10
+           transition-all duration-200 ease-out;
+  }
+  .d-card:hover {
+    @apply border-slate-300/80 dark:border-slate-700/80
+           shadow-md shadow-slate-900/10 dark:shadow-black/20;
+    transform: translateY(-2px);
+  }
+
+  /* Primary card (emphasis) */
+  .d-card-primary {
+    @apply d-card p-6 md:p-8 border-slate-200/80 dark:border-slate-700/80;
+  }
+  .d-card-primary:hover {
+    @apply border-brand-purple/20 dark:border-brand-purple/20
+           shadow-lg shadow-brand-purple/5;
+    transform: translateY(-3px);
+  }
+
+  /* Secondary card (subtle) */
+  .d-card-secondary {
+    @apply d-card p-5;
+  }
+  .d-card-secondary:hover {
+    transform: translateY(-1px);
+  }
+
+  /* ─── Section Headers ──────────────────────────────────────── */
+  .d-section {
+    @apply space-y-6;
+  }
+  .d-section-header {
+    @apply mb-6;
+  }
+  .d-section-header .d-label {
+    @apply text-[10px] font-semibold text-brand-purple uppercase tracking-widest mb-1.5;
+  }
+  .d-section-header .d-title {
+    @apply text-lg font-semibold text-slate-900 dark:text-slate-100;
+  }
+  .d-section-header .d-sub {
+    @apply text-xs text-slate-500 dark:text-slate-400 mt-0.5;
+  }
+
+  /* ─── Stat Metric ───────────────────────────────────────────── */
+  .d-stat {
+    @apply d-card-secondary text-center;
+  }
+  .d-stat-value {
+    @apply text-2xl md:text-3xl font-bold text-slate-900 dark:text-slate-100;
+  }
+  .d-stat-label {
+    @apply text-xs font-medium text-slate-500 dark:text-slate-400 mt-1;
+  }
+  .d-stat-trend {
+    @apply text-[10px] font-medium text-brand-success mt-0.5;
+  }
+
+  /* ─── Badge ─────────────────────────────────────────────────── */
+  .d-badge {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-semibold;
+  }
+  .d-badge-blue {
+    @apply d-badge bg-blue-100 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400;
+  }
+  .d-badge-purple {
+    @apply d-badge bg-brand-purple/10 text-brand-purple;
+  }
+  .d-badge-green {
+    @apply d-badge bg-green-100 dark:bg-green-900/30 text-green-600 dark:text-green-400;
+  }
+
+  /* ─── Buttons ───────────────────────────────────────────────── */
+  .d-btn {
+    @apply inline-flex items-center justify-center gap-2
+           rounded-xl font-semibold text-sm
+           transition-all duration-200
+           active:scale-[0.97]
+           disabled:opacity-50 disabled:cursor-not-allowed disabled:active:scale-100;
+  }
+  .d-btn-primary {
+    @apply d-btn px-5 py-2.5 text-white
+           bg-gradient-to-r from-brand-purple to-brand-cyan
+           hover:shadow-lg hover:shadow-brand-purple/20;
+  }
+  .d-btn-ghost {
+    @apply d-btn px-3 py-1.5 text-slate-500 dark:text-slate-400
+           hover:bg-slate-100 dark:hover:bg-slate-800;
+  }
+  .d-btn-danger {
+    @apply d-btn px-3 py-1.5 text-red-500
+           hover:bg-red-50 dark:hover:bg-red-900/20;
+  }
+
+  /* ─── Input ─────────────────────────────────────────────────── */
+  .d-input {
+    @apply w-full px-4 py-2.5 rounded-xl text-sm
+           border border-slate-200 dark:border-slate-700
+           bg-white dark:bg-slate-800/80
+           text-slate-900 dark:text-slate-100
+           placeholder:text-slate-400 dark:placeholder:text-slate-500
+           focus:outline-none focus:ring-2 focus:ring-brand-purple/30 focus:border-brand-purple
+           transition-all duration-200;
+  }
+}
+
+/* ─── Animations ────────────────────────────────────────────── */
+@keyframes countUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-count-up {
+  animation: countUp 0.6s ease-out forwards;
 }

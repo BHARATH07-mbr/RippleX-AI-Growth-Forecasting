@@ -22,12 +22,12 @@ function ImpactCard({ dimension, index }) {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '-30px' }}
       transition={{ delay: index * 0.06 }}
-      className="card p-4 hover:shadow-sm transition-shadow"
+      className="d-card-secondary"
     >
       <div className="flex items-start gap-3 mb-3">
         <span className="text-xl">{dimension.icon}</span>
         <div>
-          <div className="text-xs font-semibold text-brand-purple uppercase tracking-wider">{dimension.category}</div>
+          <div className="d-label">{dimension.category}</div>
           <h5 className="text-sm font-medium text-slate-800 dark:text-slate-200 mt-0.5">{dimension.title}</h5>
         </div>
       </div>
@@ -58,22 +58,19 @@ export default function LifeImpactAnalysis({ category, habitName, stats, dailyMi
 
   return (
     <div className="space-y-6">
-      <div className="section-title">Life Impact Analysis</div>
+      <div className="d-section-header">
+        <div className="d-label">Impact</div>
+        <div className="d-title">Life Impact Analysis</div>
+        <div className="d-sub">How your habit reshapes your life dimensions</div>
+      </div>
 
-      {/* Generate button */}
       <div className="flex flex-col items-center gap-3">
         {!aiReport && !aiLoading && (
           <p className="text-sm text-slate-500 dark:text-slate-400 text-center max-w-md">
-            Generate an analysis for{' '}
-            <strong className="text-slate-700 dark:text-slate-200">{habitName || category}</strong>{' '}
-            at {dailyMinutes} min/day.
+            Generate an analysis for <span className="font-semibold text-slate-700 dark:text-slate-200">{habitName || category}</span> at {dailyMinutes} min/day.
           </p>
         )}
-        <button
-          onClick={onGenerate}
-          disabled={aiLoading}
-          className="btn-primary"
-        >
+        <button onClick={onGenerate} disabled={aiLoading} className="d-btn-primary">
           {aiLoading ? (
             <><FiRefreshCw className="animate-spin" size={14} /> Analyzing...</>
           ) : aiReport ? (
@@ -87,14 +84,19 @@ export default function LifeImpactAnalysis({ category, habitName, stats, dailyMi
         )}
       </div>
 
-      {/* Loading state */}
       {aiLoading && (
-        <div className="space-y-3 animate-pulse">
-          {[...Array(3)].map((_, i) => <div key={i} className="h-20 bg-slate-100 dark:bg-slate-800 rounded-xl" />)}
+        <div className="space-y-4">
+          <div className="flex items-center gap-3 text-sm text-slate-500 dark:text-slate-400 mb-4">
+            <motion.span animate={{ rotate: 360 }} transition={{ duration: 1.5, repeat: Infinity, ease: 'linear' }}
+              className="w-4 h-4 border-2 border-brand-purple/30 border-t-brand-purple rounded-full" />
+            <span>Generating your personalized impact analysis...</span>
+          </div>
+          <div className="space-y-3 animate-pulse">
+            {[...Array(3)].map((_, i) => <div key={i} className="h-24 bg-slate-100 dark:bg-slate-800 rounded-xl" />)}
+          </div>
         </div>
       )}
 
-      {/* AI Report */}
       <AnimatePresence>
         {aiReport && !aiLoading && (
           <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="space-y-6">
@@ -115,7 +117,6 @@ export default function LifeImpactAnalysis({ category, habitName, stats, dailyMi
               ))}
             </div>
 
-            {/* Stage content */}
             <AnimatePresence mode="wait">
               {stageData && (
                 <motion.div
@@ -123,9 +124,9 @@ export default function LifeImpactAnalysis({ category, habitName, stats, dailyMi
                   initial={{ opacity: 0, y: 8 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -8 }}
-                  className="card p-5 space-y-4"
+                  className="d-card-secondary"
                 >
-                  <div className="flex items-center gap-2 mb-1">
+                  <div className="flex items-center gap-2 mb-3">
                     <span className="text-2xl">{timeframeIcons[activeTimeframe]}</span>
                     <span className="text-sm font-semibold text-slate-800 dark:text-slate-200">{activeTimeframe} — {habitName || category}</span>
                   </div>
@@ -139,7 +140,7 @@ export default function LifeImpactAnalysis({ category, habitName, stats, dailyMi
                       <div key={key} className="bg-slate-50 dark:bg-slate-800/50 rounded-lg p-3">
                         <div className="flex items-center gap-1.5 mb-1">
                           <span>{icon}</span>
-                          <span className="text-[10px] font-semibold text-brand-purple uppercase tracking-wider">{label}</span>
+                          <span className="d-label">{label}</span>
                         </div>
                         <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">{stageData[key]}</p>
                       </div>
@@ -149,10 +150,8 @@ export default function LifeImpactAnalysis({ category, habitName, stats, dailyMi
               )}
             </AnimatePresence>
 
-            {/* Books counter */}
             {isReading && stats && <BooksCounter stats={stats} />}
 
-            {/* Impact dimensions */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
               {(filteredDimensions.length > 0 ? filteredDimensions : aiReport.dimensions).map((dim, i) => (
                 <ImpactCard key={i} dimension={dim} index={i} />

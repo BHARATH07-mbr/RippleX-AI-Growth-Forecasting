@@ -20,20 +20,19 @@ function Ring({ value, max, label, color, size = 72, stroke = 5, delay = 0 }) {
             transition={{ duration: 0.8, delay, ease: 'easeOut' }} />
         </svg>
         <div className="absolute inset-0 flex items-center justify-center">
-          <span className="text-xs font-semibold text-slate-700 dark:text-slate-200">{value}</span>
+          <span className="text-xs font-bold text-slate-700 dark:text-slate-200">{value}</span>
         </div>
       </div>
-      <span className="text-[10px] text-slate-500 dark:text-slate-400">{label}</span>
+      <span className="text-[10px] font-medium text-slate-500 dark:text-slate-400">{label}</span>
     </div>
   );
 }
 
 export default function RadialProgress({ stats }) {
   const max = stats.fiveYear || 1;
-
   return (
-    <div className="card p-5">
-      <div className="section-title">Growth Breakdown</div>
+    <div className="d-card-secondary">
+      <div className="d-label mb-3">Growth Breakdown</div>
       <div className="flex items-end justify-around flex-wrap gap-4 pt-2">
         {[
           { label: 'Daily', value: stats.daily, color: '#6366F1', delay: 0 },

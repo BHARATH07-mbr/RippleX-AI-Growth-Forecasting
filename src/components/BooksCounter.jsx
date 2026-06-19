@@ -13,10 +13,10 @@ export default function BooksCounter({ stats }) {
   const maxBooks = tiers[3].value || 1;
 
   return (
-    <div className="card p-5">
+    <div className="d-card-secondary">
       <div className="flex items-center gap-2 mb-4">
         <span className="text-lg">📚</span>
-        <div className="section-title mb-0">Reading Projection</div>
+        <div className="d-label mb-0">Reading Projection</div>
       </div>
       <div className="grid grid-cols-4 gap-3 mb-4">
         {tiers.map((tier, i) => (
